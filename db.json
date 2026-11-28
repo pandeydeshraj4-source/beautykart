@@ -1,0 +1,14 @@
+{
+  "products": [],
+  "stock": {},
+  "users": [],
+  "orders": [],
+  "inquiries": [],
+  "subscribers": [],
+  "sessions": {},
+  "settings": {
+    "qr": "",
+    "upi": ""
+  },
+  "outbox": []
+}
