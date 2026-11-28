@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeautyKart — Beauty & Personal Care Catalogues | India</title>
+  <meta name="description" content="Explore beauty and personal-care collections from Colors Queen, Mila Beauté and Nature\u2019s Essence, alongside BeautyKart shopping and franchise information. Visit us at Main Market, Sant Nagar, Delhi 110084." />
+  <meta name="theme-color" content="#261C17" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BeautyKart" />
+  <meta property="og:title" content="BeautyKart — Beauty & Personal Care Catalogues" />
+  <meta property="og:description" content="Browse beauty and personal-care catalogues from Colors Queen, Mila Beauté and Nature\u2019s Essence. Explore BeautyKart products and franchise information." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C47457'/%3E%3Cpath d='M32 10c-4 11-14 18-14 29a14 14 0 0028 0C46 28 36 21 32 10z' fill='white'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "BeautyKart Botanicals",
+    "description": "Beauty and personal-care retail, digital brand catalogues and franchise enquiries.",
+    "email": "beautykart.work@gmail.com",
+    "telephone": "+91-8448913345",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Main Market, Sant Nagar",
+      "addressLocality": "Delhi",
+      "postalCode": "110084",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (3D Rolling Cosmetic Bottle & Botanical Floating Particles) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            cream: '#F3ECE1',
+            sand: '#E8DDD0',
+            espresso: '#261C17',
+            cocoa: '#4A3B32',
+            terracotta: '#C47457',
+            rosegold: '#D49A89',
+            sage: '#6B7E68',
+            sageLight: '#DCE4DA',
+            gold: '#C6A267'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(38, 28, 23, 0.10)',
+            'glass': '0 8px 32px 0 rgba(38, 28, 23, 0.06)',
+            'card-hover': '0 28px 60px -15px rgba(196, 116, 87, 0.22)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM 3D ROLLING & LUXURY ANIMATION STYLES
+       ========================================================================== */
+    :root {
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #FAF6F0;
+      color: #261C17;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(38, 28, 23, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    /* 3D Perspective Stage */
+    .perspective-stage {
+      perspective: 1400px;
+    }
+
+    /* Scroll-Driven 3D Rolling Panel Reveal */
+    .roll-3d-reveal {
+      opacity: 0;
+      transform-origin: top center;
+      transform: perspective(1200px) rotateX(-24deg) translateY(55px) scale(0.96);
+      transition: transform 0.95s var(--ease-luxury), opacity 0.85s var(--ease-luxury);
+      will-change: transform, opacity;
+    }
+
+    .roll-3d-reveal.is-visible {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    /* Horizontal 3D Cylinder Roll for Cards */
+    .roll-card-item {
+      opacity: 0;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateY(16deg) rotateX(8deg) translateY(35px);
+      transition: transform 0.75s var(--ease-luxury), opacity 0.65s var(--ease-luxury), box-shadow 0.4s ease;
+    }
+
+    .roll-card-item.is-visible {
+      opacity: 1;
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0);
+    }
+
+    /* 3D Interactive Tilt Card */
+    .tilt-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+    }
+
+    .tilt-3d-card .tilt-pop {
+      transform: translateZ(26px);
+      transition: transform 0.35s var(--ease-luxury);
+    }
+
+    /* 3D Flip Card for Skincare Rituals */
+    .flip-card-container {
+      perspective: 1400px;
+      height: 410px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.85s var(--ease-luxury);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card-container:hover .flip-card-inner,
+    .flip-card-container.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.75rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle Ambient Gradient Orbs */
+    .ambient-orb {
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D49A89;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C47457;
+    }
+
+    /* Toast Slide Animation */
+    @keyframes toastSlideUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.35s var(--ease-luxury) forwards;
+    }
+
+    /* ---- Professional polish: accessibility & UX ---- */
+    .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #261C17; color: #FAF6F0; padding: .75rem 1.25rem; border-radius: .75rem; font-size: .875rem; font-weight: 600; transition: top .2s; }
+    .skip-link:focus { top: 1rem; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #C47457; outline-offset: 3px; }
+    .floating-actions { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 45; display: flex; flex-direction: column; gap: .75rem; }
+    .fab { width: 3.25rem; height: 3.25rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 10px 25px rgba(38,28,23,.25); transition: transform .2s ease; }
+    .fab:hover { transform: translateY(-3px) scale(1.05); }
+    #back-to-top { opacity: 0; pointer-events: none; transition: opacity .3s; background: #261C17; }
+    #back-to-top.show { opacity: 1; pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    .catalogue-stage {
+      perspective: 1800px;
+    }
+    .catalogue-card {
+      transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.22,1,.36,1), box-shadow .7s cubic-bezier(.22,1,.36,1);
+    }
+    .catalogue-card:hover,
+    .catalogue-card.is-active {
+      transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
+      box-shadow: 0 35px 70px -25px rgba(38,28,23,.28);
+    }
+    .catalogue-cover-wrap {
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    .catalogue-cover-wrap img {
+      transition: transform .8s cubic-bezier(.22,1,.36,1), filter .5s ease;
+    }
+    .catalogue-card:hover .catalogue-cover-wrap img {
+      transform: scale(1.035) translateZ(20px);
+      filter: saturate(1.06) contrast(1.02);
+    }
+    .catalogue-card .catalogue-arrow {
+      transition: transform .35s ease;
+    }
+    .catalogue-card:hover .catalogue-arrow {
+      transform: translateX(5px);
+    }
+    .catalogue-reader-image-enter {
+      animation: cataloguePageIn .42s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes cataloguePageIn {
+      from { opacity: 0; transform: perspective(1200px) rotateY(8deg) scale(.97); }
+      to { opacity: 1; transform: perspective(1200px) rotateY(0) scale(1); }
+    }
+    #catalogue-reader {
+      opacity: 0;
+      z-index: 100;
+      transition: opacity .28s ease, backdrop-filter .28s ease;
+    }
+    #catalogue-reader.is-open {
+      opacity: 1;
+    }
+    #catalogue-reader.is-closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #catalogue-reader .catalogue-reader-panel {
+      transform: translateY(24px) scale(.985);
+      transition: transform .38s cubic-bezier(.22,1,.36,1);
+    }
+    #catalogue-reader.is-open .catalogue-reader-panel {
+      transform: translateY(0) scale(1);
+    }
+    #catalogue-reader.is-closing .catalogue-reader-panel {
+      transform: translateY(12px) scale(.99);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       FIXED 3D WEBGL CANVAS LAYER (ROLLS & TRANSFORMS ON SCROLL)
+       ======================================================================== -->
+  <div id="webgl-wrapper" class="fixed inset-0 pointer-events-none z-10 overflow-hidden">
+    <canvas id="three-canvas" class="w-full h-full block"></canvas>
+  </div>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-terracotta to-espresso flex items-center justify-center text-ivory shadow-md group-hover:rotate-12 transition-transform duration-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 4-5 6.5-5 10.5a5 5 0 0010 0C17 9.5 13.5 7 12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-espresso block leading-none">
+              Beauty<span class="text-terracotta italic">Kart</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-cocoa/70 font-medium block mt-0.5">Botanical Apothecary</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-5">
+          <a href="#home" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">Home</a>
+          <a href="#catalogues" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">Catalogues</a>
+          <a href="#rituals" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">Routine & Rituals</a>
+          <a href="#franchise" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">About & Franchise</a>
+          <a href="#/policy" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">Policies</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-cream text-espresso hover:bg-sand transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory/95 backdrop-blur-xl border-b border-espresso/10 px-5 pt-2 pb-5">
+      <nav class="grid grid-cols-2 gap-x-4 max-w-7xl mx-auto">
+        <a href="#home" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">Home</a>
+        <a href="#catalogues" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">Catalogues</a>
+        <a href="#rituals" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">Routine & Rituals</a>
+        <a href="#franchise" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">About & Franchise</a>
+        <a href="#/policy" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">Policies</a>
+        <a href="#contact" class="mobile-nav-link block py-3 text-sm font-medium text-espresso hover:text-terracotta border-b border-espresso/5">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT WRAPPER
+       ======================================================================== -->
+  <main id="main-content" class="relative z-20">
+
+    <!-- ======================================================================
+         1. HERO SECTION (HOME)
+         ====================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+      <!-- Ambient Decorative Orbs -->
+      <div class="ambient-orb absolute top-24 left-10 w-80 h-80 rounded-full bg-rosegold/30"></div>
+      <div class="ambient-orb absolute bottom-10 right-10 w-96 h-96 rounded-full bg-sage/25"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-cocoa">Pure Botanical Formulations • Est. India</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-espresso leading-[1.06] tracking-tight">
+              Radiance Sculpted by <span class="italic text-terracotta font-normal">Nature</span> &amp; Cellular Science.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa/85 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              Discover <strong>BeautyKart</strong>—an elevated skincare apothecary and fast-growing boutique franchise. Cold-pressed botanicals, clinically proven actives, and tactile luxury crafted for luminous skin.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#catalogues" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso text-ivory font-medium text-sm tracking-wide hover:bg-terracotta transition-all duration-300 shadow-luxury flex items-center justify-center gap-2.5 group">
+                <span>Explore Catalogues</span>
+                <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#franchise" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card text-espresso font-medium text-sm tracking-wide hover:bg-white transition-all duration-300 border border-espresso/15 flex items-center justify-center gap-2">
+                <span>Franchise Inquiry</span>
+              </a>
+            </div>
+
+            <!-- Key Brand Pillars -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-espresso/10 max-w-xl mx-auto lg:mx-0">
+              <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sageLight flex items-center justify-center text-sage shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-semibold text-espresso">100% Botanical</p>
+                  <p class="text-[11px] text-cocoa/70">Cold-pressed actives</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-rosegold/20 flex items-center justify-center text-terracotta shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-semibold text-espresso">Cruelty-Free</p>
+                  <p class="text-[11px] text-cocoa/70">PETA certified ethical</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gold/20 flex items-center justify-center text-espresso shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-semibold text-espresso">Derm Tested</p>
+                  <p class="text-[11px] text-cocoa/70">pH balanced &amp; safe</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Stage Placeholder & Floating Telemetry Badge -->
+          <div class="lg:col-span-5 relative flex flex-col items-center justify-center min-h-[360px] sm:min-h-[440px]">
+            <!-- Soft Pedestal Ring behind the 3D Serum Bottle -->
+            <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-terracotta/25 bg-gradient-to-b from-white/50 to-cream/30 backdrop-blur-sm flex items-end justify-center p-6 shadow-luxury relative">
+              <div class="absolute -top-4 right-4 glass-card px-4 py-2.5 rounded-2xl shadow-glass text-left">
+                <p class="text-[10px] uppercase tracking-widest text-terracotta font-bold">Hero Elixir</p>
+                <p class="font-serif text-lg font-semibold text-espresso">Saffron &amp; Peptide 24K</p>
+                <p class="text-xs text-cocoa/75">Scroll or drag to inspect 3D</p>
+              </div>
+
+              <div class="text-center pb-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-cocoa/75 bg-ivory/80 px-3.5 py-1.5 rounded-full border border-espresso/10">
+                  <svg class="w-3.5 h-3.5 text-terracotta animate-spin" style="animation-duration: 8s;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  Interactive 3D Rolling View
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. PRODUCTS SHOWCASE WITH CATEGORY FILTERING
+         ====================================================================== -->
+
+    <!-- DIGITAL BRAND CATALOGUES -->
+    <section id="catalogues" class="py-24 bg-[#F6F0E8] relative overflow-hidden">
+      <div class="absolute top-16 left-[-4rem] w-72 h-72 rounded-full bg-terracotta/10 blur-3xl"></div>
+      <div class="absolute bottom-10 right-[-5rem] w-80 h-80 rounded-full bg-sage/10 blur-3xl"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl mx-auto text-center mb-12 roll-3d-reveal is-visible">
+          <span class="inline-flex px-4 py-2 rounded-full bg-white/70 border border-espresso/10 text-xs font-bold uppercase tracking-[.25em] text-terracotta shadow-sm">The BeautyKart Collection</span>
+          <h2 class="font-serif text-5xl sm:text-6xl font-semibold text-espresso mt-5">Explore the <span class="italic text-terracotta">Catalogues</span></h2>
+          <p class="text-cocoa/80 mt-5 leading-relaxed">Browse 225 pages across three premium beauty and personal-care collections. Open a full catalogue or choose a brand-specific section for nails, lips, eyes and more.</p>
+        </div>
+        <div class="max-w-2xl mx-auto mb-14">
+          <label for="catalogue-search" class="block text-xs font-bold uppercase tracking-wider text-cocoa mb-2 text-center">Search all catalogues</label>
+          <div class="flex gap-2 bg-white/85 backdrop-blur rounded-full p-2 shadow-[0_18px_50px_-20px_rgba(38,28,23,.25)] border border-espresso/10">
+            <svg class="w-5 h-5 ml-3 my-auto text-terracotta" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M21 21l-4.35-4.35M10.8 18.1a7.3 7.3 0 110-14.6 7.3 7.3 0 010 14.6z"/></svg>
+            <input id="catalogue-search" type="search" placeholder="Search products, SKU or ingredient..." class="min-w-0 flex-1 px-2 py-3 bg-transparent outline-none text-sm" autocomplete="off">
+            <button id="catalogue-search-clear" type="button" class="px-5 py-2 rounded-full bg-espresso text-white text-xs font-semibold hover:bg-terracotta transition">Clear</button>
+          </div>
+          <p id="catalogue-search-status" class="text-xs text-cocoa/65 mt-2" aria-live="polite">Search across all 225 pages.</p>
+          <div id="catalogue-search-results" class="hidden mt-3 bg-white rounded-2xl border border-espresso/10 divide-y divide-espresso/10 overflow-hidden"></div>
+        </div>
+        <div id="catalogue-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-3xl bg-white p-6 animate-pulse h-80"></div>
+          <div class="rounded-3xl bg-white p-6 animate-pulse h-80"></div>
+          <div class="rounded-3xl bg-white p-6 animate-pulse h-80"></div>
+        </div>
+        <p class="text-center text-xs text-cocoa/60 mt-8">Catalogue pages are optimized for online viewing. Product availability and prices should be confirmed before placing an order.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. 3D SIGNATURE ROUTINE / RITUALS SECTION
+         ====================================================================== -->
+    <section id="rituals" class="py-24 bg-cream/70 border-y border-espresso/5 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="roll-3d-reveal text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-sage">The BeautyKart Method</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">
+            Three-Step 3D Skin Ritual
+          </h2>
+          <p class="text-cocoa/80 text-sm sm:text-base">
+            Hover or tap each ritual card to flip in 3D and uncover the cellular synergy behind our morning and evening layering philosophy.
+          </p>
+        </div>
+
+        <!-- 3D Flipping Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Step 1: Cleanse -->
+          <div class="flip-card-container roll-card-item cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner shadow-luxury">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-8 flex flex-col justify-between bg-gradient-to-br from-white/90 to-cream/90 border border-white">
+                <div class="flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-sageLight text-sage text-xs font-bold uppercase tracking-widest">Step 01</span>
+                  <span class="text-xs text-cocoa/60 font-medium">Tap / Hover to Flip ↻</span>
+                </div>
+
+                <div class="my-auto text-center py-6">
+                  <div class="w-20 h-20 mx-auto rounded-3xl bg-sage/15 flex items-center justify-center text-sage mb-5">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">Purify &amp; Cleanse</h3>
+                  <p class="text-sm text-cocoa/80 leading-relaxed">
+                    Dissolve micro-pollutants and SPF without stripping your natural lipid barrier.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between text-xs font-semibold text-espresso">
+                  <span>Key Active: Matcha &amp; Oat Amino</span>
+                  <span class="text-terracotta">60 Seconds →</span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back p-8 flex flex-col justify-between bg-espresso text-ivory">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.2em] text-rosegold font-bold">Cellular Action • 01</span>
+                  <h4 class="font-serif text-3xl font-semibold mt-2 mb-4">Micro-Micellar Cushion</h4>
+                  <p class="text-sm text-ivory/80 leading-relaxed mb-4">
+                    Our pH 5.5 amino-acid surfactants bind to excess sebum while Japanese green tea polyphenols calm redness on contact.
+                  </p>
+                  <ul class="space-y-2 text-xs text-ivory/90">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span> Zero sulfates or drying alcohols</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span> Prepares skin permeability by +38%</li>
+                  </ul>
+                </div>
+                <a href="#catalogues" onclick="event.stopPropagation()" class="w-full text-center py-3 rounded-full bg-terracotta text-white text-xs font-semibold uppercase tracking-wider hover:bg-rosegold hover:text-espresso transition">
+                  Browse Catalogues
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Treat -->
+          <div class="flip-card-container roll-card-item cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner shadow-luxury">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-8 flex flex-col justify-between bg-gradient-to-br from-white/90 to-cream/90 border border-white">
+                <div class="flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-rosegold/25 text-terracotta text-xs font-bold uppercase tracking-widest">Step 02</span>
+                  <span class="text-xs text-cocoa/60 font-medium">Tap / Hover to Flip ↻</span>
+                </div>
+
+                <div class="my-auto text-center py-6">
+                  <div class="w-20 h-20 mx-auto rounded-3xl bg-terracotta/15 flex items-center justify-center text-terracotta mb-5">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">Infuse &amp; Treat</h3>
+                  <p class="text-sm text-cocoa/80 leading-relaxed">
+                    Concentrated bio-fermented serums penetrate deep into the epidermis for targeted glow.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between text-xs font-semibold text-espresso">
+                  <span>Botanical &amp; Bio-Active Focus</span>
+                  <span class="text-terracotta">3 Drops →</span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back p-8 flex flex-col justify-between bg-terracotta text-white">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.2em] text-ivory/80 font-bold">Cellular Action • 02</span>
+                  <h4 class="font-serif text-3xl font-semibold mt-2 mb-4">Bio-Peptide Delivery</h4>
+                  <p class="text-sm text-white/90 leading-relaxed mb-4">
+                    Encapsulated Vitamin C and saffron crocin stimulate collagen synthesis while visibly fading hyperpigmentation in 21 days.
+                  </p>
+                  <ul class="space-y-2 text-xs text-white/95">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ivory"></span> Cold-pressed to preserve 99% potency</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ivory"></span> Featherlight, zero-grease absorption</li>
+                  </ul>
+                </div>
+                <a href="#catalogues" onclick="event.stopPropagation()" class="w-full text-center py-3 rounded-full bg-espresso text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-ivory hover:text-espresso transition">
+                  Browse Catalogues
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Hydrate & Shield -->
+          <div class="flip-card-container roll-card-item cursor-pointer" onclick="this.classList.toggle('is-flipped')">
+            <div class="flip-card-inner shadow-luxury">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-8 flex flex-col justify-between bg-gradient-to-br from-white/90 to-cream/90 border border-white">
+                <div class="flex items-center justify-between">
+                  <span class="px-3.5 py-1 rounded-full bg-gold/25 text-espresso text-xs font-bold uppercase tracking-widest">Step 03</span>
+                  <span class="text-xs text-cocoa/60 font-medium">Tap / Hover to Flip ↻</span>
+                </div>
+
+                <div class="my-auto text-center py-6">
+                  <div class="w-20 h-20 mx-auto rounded-3xl bg-gold/20 flex items-center justify-center text-espresso mb-5">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                  </div>
+                  <h3 class="font-serif text-3xl font-semibold text-espresso mb-2">Seal &amp; Protect</h3>
+                  <p class="text-sm text-cocoa/80 leading-relaxed">
+                    Lock in 72-hour multi-molecular hydration and shield against UV &amp; blue light.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-espresso/10 flex items-center justify-between text-xs font-semibold text-espresso">
+                  <span>Key Active: Ceramides &amp; Mineral SPF</span>
+                  <span class="text-terracotta">AM / PM →</span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back p-8 flex flex-col justify-between bg-sage text-white">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.2em] text-ivory/80 font-bold">Cellular Action • 03</span>
+                  <h4 class="font-serif text-3xl font-semibold mt-2 mb-4">Ceramide Moisture Matrix</h4>
+                  <p class="text-sm text-white/90 leading-relaxed mb-4">
+                    Plant-derived squalane and 5 essential ceramides rebuild compromised barriers, paired with invisible PA++++ mineral sun defense.
+                  </p>
+                  <ul class="space-y-2 text-xs text-white/95">
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ivory"></span> Zero white cast on all skin tones</li>
+                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ivory"></span> Non-comedogenic breathable finish</li>
+                  </ul>
+                </div>
+                <a href="#catalogues" onclick="event.stopPropagation()" class="w-full text-center py-3 rounded-full bg-espresso text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-ivory hover:text-espresso transition">
+                  Browse Catalogues
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ABOUT BEAUTY-KART & FRANCHISE PARTNERSHIP SECTION
+         ====================================================================== -->
+    <section id="franchise" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Brand Story & Franchise Metrics -->
+          <div class="lg:col-span-6 space-y-6 roll-3d-reveal">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-terracotta">Our Story &amp; Expansion</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-tight">
+              Bring the <span class="italic text-terracotta">BeautyKart</span> Boutique Experience to Your City.
+            </h2>
+            <p class="text-cocoa/85 text-base leading-relaxed">
+              Founded with a vision to bridge Ayurvedic botanical heritage and modern dermatological luxury, <strong>BeautyKart</strong> has rapidly become a trusted destination for conscious beauty lovers. Our experiential retail studios offer personalized skin diagnostics, refill bars, and high-margin luxury formulations.
+            </p>
+
+            <!-- Franchise Highlights Grid -->
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="glass-card p-5 rounded-2xl">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-terracotta">45+</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-espresso mt-1">Boutique Studios</p>
+                <p class="text-xs text-cocoa/70 mt-0.5">Across metro &amp; tier-1 hubs</p>
+              </div>
+              <div class="glass-card p-5 rounded-2xl">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-sage">38%</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-espresso mt-1">Avg. Partner ROI</p>
+                <p class="text-xs text-cocoa/70 mt-0.5">Turnkey inventory &amp; training</p>
+              </div>
+              <div class="glass-card p-5 rounded-2xl">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-espresso">100%</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-espresso mt-1">Clean &amp; Certified</p>
+                <p class="text-xs text-cocoa/70 mt-0.5">AYUSH &amp; FDA compliant labs</p>
+              </div>
+              <div class="glass-card p-5 rounded-2xl">
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-gold">360°</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-espresso mt-1">Marketing Support</p>
+                <p class="text-xs text-cocoa/70 mt-0.5">Store design, POS &amp; launch PR</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Franchise Inquiry Form -->
+          <div class="lg:col-span-6 roll-3d-reveal">
+            <div class="glass-card p-8 sm:p-10 rounded-[2rem] shadow-luxury border border-white bg-white/80">
+              <div class="mb-6">
+                <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-[11px] font-bold uppercase tracking-widest">Partner With Us</span>
+                <h3 class="font-serif text-3xl font-semibold text-espresso mt-2">Franchise &amp; Distribution Inquiry</h3>
+                <p class="text-xs sm:text-sm text-cocoa/75 mt-1">Submit your details to receive the BeautyKart Franchise Brochure &amp; unit economics deck.</p>
+              </div>
+
+              <form id="franchise-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Full Name *</label>
+                    <input id="inquiry-name" type="text" required autocomplete="name" placeholder="Aarav Sharma" class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Phone / WhatsApp *</label>
+                    <input id="inquiry-phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[+0-9 ()\-]{10,16}" title="Enter a valid phone number" placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Email Address *</label>
+                    <input id="inquiry-email" type="email" required autocomplete="email" placeholder="partner@domain.com" class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Target City / State *</label>
+                    <input id="inquiry-city" type="text" required autocomplete="address-level2" placeholder="Delhi NCR" class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Franchise Format</label>
+                  <select id="inquiry-format" class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition">
+                    <option value="flagship">Flagship Apothecary Lounge (600 - 1,000 sq. ft.)</option>
+                    <option value="kiosk">Mall Luxury Island Kiosk (150 - 250 sq. ft.)</option>
+                    <option value="distributor">Regional Master Distributor</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">Message / Retail Experience (Optional)</label>
+                  <textarea id="inquiry-message" rows="2" placeholder="Tell us about your preferred location or timeline..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-espresso text-ivory font-semibold text-sm tracking-wide hover:bg-terracotta transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                  <span>Request Franchise Dossier</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FOOTER & CONTACT SECTION
+         ====================================================================== -->
+    <footer id="contact" class="bg-espresso text-ivory pt-20 pb-10 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-ivory/15">
+          <!-- Brand Info -->
+          <div class="lg:col-span-4 space-y-4">
+            <a href="#home" class="inline-flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-terracotta flex items-center justify-center text-white">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 4-5 6.5-5 10.5a5 5 0 0010 0C17 9.5 13.5 7 12 3z" />
+                </svg>
+              </div>
+              <span class="font-serif text-3xl font-bold text-ivory">
+                Beauty<span class="text-rosegold italic">Kart</span>
+              </span>
+            </a>
+            <p class="text-sm text-ivory/75 leading-relaxed">
+              Botanical luxury skincare crafted in small batches. Visit our experiential flagship stores or explore franchise ownership across India.
+            </p>
+            <address class="not-italic text-sm text-ivory/75 space-y-3 pt-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=Main+Market+Sant+Nagar+Delhi+110084" target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-rosegold transition">
+                <svg class="w-5 h-5 mt-0.5 shrink-0 text-rosegold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span>Main Market, Sant Nagar,<br>Delhi 110084</span>
+              </a>
+              <a href="mailto:beautykart.work@gmail.com" class="flex items-center gap-3 hover:text-rosegold transition">
+                <svg class="w-5 h-5 shrink-0 text-rosegold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg>
+                <span>beautykart.work@gmail.com</span>
+              </a>
+              <a href="tel:+918448913345" class="flex items-center gap-3 hover:text-rosegold transition">
+                <svg class="w-5 h-5 shrink-0 text-rosegold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+                <span>+91 84489 13345</span>
+              </a>
+            </address>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-rosegold">Explore</h4>
+            <ul class="space-y-2.5 text-sm text-ivory/80">
+              <li><a href="#home" class="hover:text-rosegold transition">Home</a></li>
+              <li><a href="#catalogues" class="hover:text-rosegold transition">Digital Catalogues</a></li>
+              <li><a href="#rituals" class="hover:text-rosegold transition">3D Skin Rituals</a></li>
+              <li><a href="#franchise" class="hover:text-rosegold transition">Franchise Program</a></li>
+            </ul>
+          </div>
+
+          <!-- Catalogue Brands -->
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-rosegold">Catalogue Brands</h4>
+            <ul class="space-y-2.5 text-sm text-ivory/80">
+              <li><a href="#catalogues" class="hover:text-rosegold transition">Colors Queen</a></li>
+              <li><a href="#catalogues" class="hover:text-rosegold transition">Mila Beauté</a></li>
+              <li><a href="#catalogues" class="hover:text-rosegold transition">Nature’s Essence</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="lg:col-span-4 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-rosegold">The Botanical Journal</h4>
+            <p class="text-sm text-ivory/75">
+              Subscribe for BeautyKart catalogue updates, new launches and beauty consultation news.
+            </p>
+            <form id="newsletter-form" class="flex gap-2">
+              <input id="newsletter-email" type="email" required placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-full bg-white/10 border border-white/15 text-sm text-ivory placeholder-ivory/50 focus:outline-none focus:border-rosegold" />
+              <button type="submit" class="px-6 py-3 rounded-full bg-terracotta text-white text-xs font-semibold uppercase tracking-wider hover:bg-rosegold hover:text-espresso transition">
+                Join
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/55">
+          <p>© <span id="year">2026</span> BeautyKart Botanicals Pvt. Ltd. All rights reserved.</p><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+          <div class="flex items-center gap-6">
+            <span>Cruelty-Free</span>
+            <span>Paraben-Free</span>
+            <span>Recyclable Glass</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="catalogue-reader" class="hidden fixed inset-0 z-[100] bg-[#17110F]/95 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="catalogue-reader-title">
+    <div class="catalogue-reader-panel max-w-6xl mx-auto h-full flex flex-col">
+      <div class="catalogue-reader-header flex items-center justify-between gap-3 text-white py-2">
+        <div class="min-w-0">
+          <h2 id="catalogue-reader-title" class="font-serif text-xl sm:text-2xl truncate">Catalogue</h2>
+          <p id="catalogue-reader-page" class="text-xs text-white/65 mt-1">Page 1 of 1</p>
+        </div>
+        <button id="catalogue-reader-close" type="button" class="shrink-0 rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white/10" aria-label="Close catalogue reader">Close ✕</button>
+      </div>
+      <div class="catalogue-page-stage flex-1 min-h-0 flex items-center justify-center py-3">
+        <img id="catalogue-reader-image" src="" alt="Catalogue page" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl" decoding="async">
+      </div>
+      <div class="flex items-center justify-between gap-3 py-2 text-white">
+        <button id="catalogue-prev" type="button" class="rounded-full bg-white/10 border border-white/20 px-5 py-3 text-sm disabled:opacity-30">← Previous</button>
+        <span id="catalogue-reader-counter" class="text-xs text-white/70 tabular-nums">1 / 1</span>
+        <button id="catalogue-next" type="button" class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-espresso disabled:opacity-30">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       QUICK VIEW PRODUCT MODAL
+       ======================================================================== -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4 bg-espresso/60 backdrop-blur-md">
+    <div class="bg-ivory rounded-[2rem] max-h-[calc(100vh-2rem)] overflow-y-auto max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-white relative animate-fade-in">
+      <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-cream hover:bg-sand flex items-center justify-center text-espresso transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modal-body" class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING NOTIFICATION TOAST CONTAINER (REPLACES ALERT)
+       ======================================================================== -->
+  <div class="floating-actions" aria-label="Quick contact">
+    <a href="https://wa.me/918448913345?text=Hello%20BeautyKart%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" class="fab" style="background:#25D366" aria-label="Chat on WhatsApp">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 01-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.200c0 1.300.9 2.500 1 2.700.1.200 1.800 2.800 4.400 3.900 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>
+    </a>
+    <a href="tel:+918448913345" class="fab bg-terracotta md:hidden" aria-label="Call BeautyKart">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+    </a>
+    <button id="back-to-top" class="fab" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+  <script>
+    (function(){var b=document.getElementById('back-to-top');window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>600);},{passive:true});})();
+  </script>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: EASY-TO-CUSTOMIZE CATALOG, CART, 3D SCROLL & THREE.JS SCENE
+       ======================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. EASY-TO-CUSTOMIZE PRODUCT CATALOG & CATEGORIES
+     * Edit names, prices (in ₹), categories, ingredients, or colors below!
+     * =========================================================================
+     */
+    const CATEGORIES = ['All'];
+    const PRODUCTS_DATA = [];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE (ACTIVE CATEGORY, SEARCH, CART)
+     * =========================================================================
+     */
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let cart = [];
+
+    /**
+     * =========================================================================
+     * 3. BESPOKE SVG PRODUCT ILLUSTRATION GENERATOR (ZERO BROKEN IMAGES)
+     * =========================================================================
+     */
+    function getProductSVG(type, accentColor) {
+      if (type === 'dropper') {
+        return `
+          <svg viewBox="0 0 180 200" class="w-36 h-40 mx-auto drop-shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+            <defs>
+              <linearGradient id="glass-${accentColor.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="${accentColor}" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.85"/>
+              </linearGradient>
+            </defs>
+            <!-- Dropper Bulb -->
+            <path d="M78 16 C78 8, 102 8, 102 16 L104 38 L76 38 Z" fill="#261C17"/>
+            <!-- Gold Collar -->
+            <rect x="72" y="38" width="36" height="14" rx="4" fill="#C6A267"/>
+            <!-- Glass Bottle Body -->
+            <rect x="56" y="54" width="68" height="122" rx="18" fill="url(#glass-${accentColor.slice(1)})" stroke="#261C17" stroke-opacity="0.15" stroke-width="1.5"/>
+            <!-- Luxury Label -->
+            <rect x="63" y="80" width="54" height="72" rx="6" fill="#FAF6F0" fill-opacity="0.94"/>
+            <text x="90" y="103" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="bold" fill="#261C17">BeautyKart</text>
+            <line x1="74" y1="110" x2="106" y2="110" stroke="${accentColor}" stroke-width="1.5"/>
+            <text x="90" y="124" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#4A3B32" letter-spacing="1">BOTANICAL</text>
+            <text x="90" y="135" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#4A3B32">ELIXIR • 30ML</text>
+          </svg>
+        `;
+      }
+      if (type === 'jar') {
+        return `
+          <svg viewBox="0 0 180 200" class="w-36 h-40 mx-auto drop-shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+            <!-- Metallic Rose-Gold Lid -->
+            <rect x="44" y="62" width="92" height="22" rx="8" fill="#C6A267"/>
+            <rect x="44" y="78" width="92" height="6" fill="#261C17" fill-opacity="0.15"/>
+            <!-- Frosted Glass Jar -->
+            <rect x="40" y="84" width="100" height="86" rx="22" fill="${accentColor}" fill-opacity="0.28" stroke="#261C17" stroke-opacity="0.15" stroke-width="1.5"/>
+            <!-- Label -->
+            <rect x="52" y="102" width="76" height="48" rx="8" fill="#FAF6F0" fill-opacity="0.95"/>
+            <text x="90" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#261C17">BeautyKart</text>
+            <text x="90" y="136" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="${accentColor}" font-weight="bold" letter-spacing="1">APOTHECARY</text>
+          </svg>
+        `;
+      }
+      if (type === 'pump') {
+        return `
+          <svg viewBox="0 0 180 200" class="w-36 h-40 mx-auto drop-shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2">
+            <!-- Pump Nozzle -->
+            <path d="M84 22 L112 22 L112 30 L94 30 L94 42 L84 42 Z" fill="#261C17"/>
+            <rect x="74" y="42" width="32" height="14" rx="4" fill="#C6A267"/>
+            <!-- Tall Cylindrical Bottle -->
+            <rect x="58" y="56" width="64" height="122" rx="16" fill="${accentColor}" fill-opacity="0.32" stroke="#261C17" stroke-opacity="0.15" stroke-width="1.5"/>
+            <rect x="65" y="84" width="50" height="68" rx="6" fill="#FAF6F0" fill-opacity="0.95"/>
+            <text x="90" y="108" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="bold" fill="#261C17">BeautyKart</text>
+            <text x="90" y="122" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#6B7E68" font-weight="bold" letter-spacing="1">PURE CLEANSE</text>
+          </svg>
+        `;
+      }
+      // Tube (Sunscreen & SPF)
+      return `
+        <svg viewBox="0 0 180 200" class="w-36 h-40 mx-auto drop-shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:rotate-2">
+          <!-- Tube Crimp Top -->
+          <rect x="54" y="24" width="72" height="10" rx="3" fill="${accentColor}"/>
+          <!-- Tapered Tube Body -->
+          <path d="M56 34 L124 34 L114 148 L66 148 Z" fill="#FAF6F0" stroke="${accentColor}" stroke-width="2"/>
+          <!-- Cap -->
+          <rect x="72" y="148" width="36" height="26" rx="5" fill="#261C17"/>
+          <text x="90" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#261C17">BeautyKart</text>
+          <circle cx="90" cy="105" r="16" fill="${accentColor}" fill-opacity="0.25"/>
+          <text x="90" y="108" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#261C17">SPF 50+</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 4. RENDER CATEGORY TABS & FILTERED PRODUCT CARDS
+     * =========================================================================
+     */
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
+              isActive
+                ? 'bg-espresso text-ivory shadow-md scale-105'
+                : 'bg-transparent text-cocoa hover:bg-cream hover:text-espresso'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    function filterAndScroll(category) {
+      setCategory(category);
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      document.getElementById('product-search').value = '';
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyMsg = document.getElementById('no-products-msg');
+      if (!grid || !emptyMsg) return;
+
+      const filtered = PRODUCTS_DATA.filter(item => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.keyIngredient.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((product, index) => `
+        <article
+          class="tilt-3d-card roll-card-item is-visible glass-card rounded-[2rem] p-6 flex flex-col justify-between group hover:shadow-card-hover border border-white/80 bg-white/75"
+          style="transition-delay: ${index * 60}ms"
+          onmousemove="handleCardTilt(event, this)"
+          onmouseleave="resetCardTilt(this)"
+        >
+          <!-- Top Badges -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cream text-espresso">
+              ${product.badge}
+            </span>
+            <span class="text-xs font-medium text-cocoa/70">${product.volume}</span>
+          </div>
+
+          <!-- Visual Stage (Clickable for Quick View) -->
+          <div
+            onclick="openQuickView('${product.id}')"
+            class="relative my-3 py-6 rounded-2xl bg-gradient-to-b from-ivory to-cream/70 cursor-pointer overflow-hidden flex items-center justify-center"
+          >
+            <div class="tilt-pop">
+              ${product.img ? `<img src="${product.img}" alt="${product.name}" class="w-36 h-40 mx-auto object-contain">` : getProductSVG(product.bottleType, product.accentColor)}
+            </div>
+            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-espresso opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+              Quick View
+            </span>
+          </div>
+
+          <!-- Details -->
+          <div class="space-y-2 mt-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-terracotta uppercase tracking-wider">${product.category}</span>
+              <span class="flex items-center gap-1 font-semibold text-espresso">
+                <span class="text-gold">★</span> ${product.rating} <span class="text-cocoa/50 font-normal">(${product.reviews})</span>
+              </span>
+            </div>
+
+            <h3 onclick="openQuickView('${product.id}')" class="font-serif text-2xl font-semibold text-espresso leading-snug cursor-pointer hover:text-terracotta transition-colors">
+              ${product.name}
+            </h3>
+
+            <p class="text-xs text-cocoa/75 line-clamp-2 leading-relaxed">
+              ${product.description}
+            </p>
+
+            <div class="pt-1">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-sageLight/70 text-sage text-[11px] font-semibold">
+                ✦ ${product.keyIngredient}
+              </span>
+            </div>
+          </div>
+
+          <!-- Price & Add to Bag -->
+          <div class="pt-5 mt-4 border-t border-espresso/10 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-cocoa/60 block">MRP (Incl. taxes)</span>
+              <span class="font-serif text-2xl font-bold text-espresso">₹${product.price.toLocaleString('en-IN')}</span>
+            </div>
+
+            <button
+              onclick="addToCart('${product.id}')"
+              class="px-5 py-3 rounded-full bg-espresso text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-terracotta active:scale-95 transition-all duration-300 shadow-md flex items-center gap-2"
+            >
+              <span>Add to Bag</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * =========================================================================
+     * 5. 3D INTERACTIVE MOUSE TILT ON PRODUCT CARDS
+     * =========================================================================
+     */
+    function handleCardTilt(e, card) {
+      if (window.innerWidth < 768) return; // Disable hover tilt on touch screens
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -6;
+      const rotateY = ((x - centerX) / centerX) * 6;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    }
+
+    function resetCardTilt(card) {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+    }
+
+    /**
+     * =========================================================================
+     * 6. QUICK VIEW MODAL LOGIC
+     * =========================================================================
+     */
+    function openQuickView(productId) {
+      const product = PRODUCTS_DATA.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById('quick-view-modal');
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="rounded-3xl bg-gradient-to-b from-cream to-ivory p-8 flex items-center justify-center">
+          ${product.img ? `<img src="${product.img}" alt="${product.name}" class="w-full h-48 object-contain">` : getProductSVG(product.bottleType, product.accentColor)}
+        </div>
+        <div class="space-y-4">
+          <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold uppercase tracking-wider">
+            ${product.category}
+          </span>
+          <h3 class="font-serif text-3xl font-semibold text-espresso leading-tight">${product.name}</h3>
+          <div class="flex items-center gap-3 text-xs text-cocoa">
+            <span class="font-bold text-espresso"><span class="text-gold">★</span> ${product.rating} (${product.reviews} Reviews)</span>
+            <span>•</span>
+            <span>Net Vol: ${product.volume}</span>
+          </div>
+          <p class="text-sm text-cocoa/85 leading-relaxed">${product.description}</p>
+          <div class="p-3.5 rounded-2xl bg-sageLight/60 text-xs text-espresso">
+            <strong class="block text-sage uppercase tracking-wider mb-0.5">Hero Botanical Active</strong>
+            ${product.keyIngredient}
+          </div>
+          <div class="pt-3 flex items-center justify-between gap-4">
+            <span class="font-serif text-3xl font-bold text-espresso">₹${product.price.toLocaleString('en-IN')}</span>
+            <button
+              onclick="addToCart('${product.id}'); closeQuickView();"
+              class="flex-1 py-3.5 px-6 rounded-full bg-espresso text-ivory text-xs font-semibold uppercase tracking-wider hover:bg-terracotta transition shadow-lg"
+            >
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quick-view-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * =========================================================================
+     * 7. SHOPPING BAG / CART DRAWER LOGIC
+     * =========================================================================
+     */
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      updateCartUI();
+      const prod = PRODUCTS_DATA.find(p => p.id === productId);
+      showToast(`Added "${prod.name}" to your BeautyKart bag`);
+    }
+
+    function changeQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      if (!badge || !container || !subtotalEl) return;
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalCount;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <p class="font-serif text-2xl text-espresso">Your bag is currently empty</p>
+            <p class="text-xs text-cocoa/70">Explore our botanical serums and cleansers to begin your ritual.</p>
+          </div>
+        `;
+        subtotalEl.textContent = '₹0';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        const product = PRODUCTS_DATA.find(p => p.id === item.id);
+        if (!product) return '';
+        subtotal += product.price * item.qty;
+
+        return `
+          <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-white/80 border border-espresso/10">
+            <div class="w-14 h-16 rounded-xl bg-cream flex items-center justify-center shrink-0 overflow-hidden">
+              <div class="scale-50 origin-center">
+                ${getProductSVG(product.bottleType, product.accentColor)}
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-lg font-semibold text-espresso truncate">${product.name}</h4>
+              <p class="text-xs text-cocoa/70">${product.volume} • ₹${product.price.toLocaleString('en-IN')}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button onclick="changeQty('${product.id}', -1)" class="w-6 h-6 rounded-full bg-cream hover:bg-sand text-espresso font-bold text-xs flex items-center justify-center">-</button>
+                <span class="text-xs font-semibold text-espresso">${item.qty}</span>
+                <button onclick="changeQty('${product.id}', 1)" class="w-6 h-6 rounded-full bg-cream hover:bg-sand text-espresso font-bold text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-serif text-lg font-bold text-espresso">₹${(product.price * item.qty).toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+    }
+
+    function openCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    /**
+     * =========================================================================
+     * 8. CUSTOM NOTIFICATION TOAST (NO ALERT())
+     * =========================================================================
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter pointer-events-auto px-5 py-3.5 rounded-2xl bg-espresso text-ivory text-xs sm:text-sm font-medium shadow-2xl border border-rosegold/30 flex items-center gap-3 max-w-sm';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * =========================================================================
+     * 9. SCROLL-DRIVEN 3D SECTION REVEAL OBSERVER
+     * =========================================================================
+     */
+    function initScrollReveals() {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.roll-3d-reveal, .roll-card-item').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 10. THREE.JS 3D ROLLING SKINCARE BOTTLE & BOTANICAL PARTICLES
+     * =========================================================================
+     */
+    function initThreeJS() {
+      const canvas = document.getElementById('three-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0, 11);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xfff8f0, 1.3);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffeedd, 1.8);
+      keyLight.position.set(6, 8, 7);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xd49a89, 2.2, 25);
+      rimLight.position.set(-6, -3, 5);
+      scene.add(rimLight);
+
+      // Construct Luxury 3D Serum Dropper Bottle Group
+      const bottleGroup = new THREE.Group();
+
+      // 1. Frosted Amber/Terracotta Glass Body
+      const bodyGeo = new THREE.CylinderGeometry(1.05, 1.05, 2.8, 48);
+      const bodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc47457,
+        roughness: 0.18,
+        metalness: 0.08,
+        transmission: 0.45,
+        transparent: true,
+        opacity: 0.92,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1
+      });
+      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      bottleGroup.add(bodyMesh);
+
+      // 2. Shoulder Bevel
+      const shoulderGeo = new THREE.CylinderGeometry(0.55, 1.05, 0.45, 48);
+      const shoulderMesh = new THREE.Mesh(shoulderGeo, bodyMat);
+      shoulderMesh.position.y = 1.62;
+      bottleGroup.add(shoulderMesh);
+
+      // 3. Ivory Apothecary Label Wrap
+      const labelGeo = new THREE.CylinderGeometry(1.065, 1.065, 1.65, 48, 1, true, -Math.PI * 0.45, Math.PI * 0.9);
+      const labelMat = new THREE.MeshStandardMaterial({
+        color: 0xfaf6f0,
+        roughness: 0.65,
+        side: THREE.DoubleSide
+      });
+      const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+      labelMesh.position.y = -0.05;
+      bottleGroup.add(labelMesh);
+
+      // 4. Brushed Rose-Gold Collar
+      const collarGeo = new THREE.CylinderGeometry(0.58, 0.58, 0.48, 48);
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xc6a267,
+        metalness: 0.85,
+        roughness: 0.22
+      });
+      const collarMesh = new THREE.Mesh(collarGeo, goldMat);
+      collarMesh.position.y = 2.05;
+      bottleGroup.add(collarMesh);
+
+      // 5. Espresso Dropper Pipette Bulb
+      const bulbGeo = new THREE.CylinderGeometry(0.32, 0.42, 0.72, 32);
+      const bulbMat = new THREE.MeshStandardMaterial({
+        color: 0x261c17,
+        roughness: 0.45
+      });
+      const bulbMesh = new THREE.Mesh(bulbGeo, bulbMat);
+      bulbMesh.position.y = 2.62;
+      bottleGroup.add(bulbMesh);
+
+      const tipGeo = new THREE.SphereGeometry(0.32, 32, 16);
+      const tipMesh = new THREE.Mesh(tipGeo, bulbMat);
+      tipMesh.position.y = 2.98;
+      bottleGroup.add(tipMesh);
+
+      // Orbiting Botanical Gold Rings
+      const ringGeo = new THREE.TorusGeometry(2.1, 0.025, 16, 80);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0xc6a267,
+        metalness: 0.8,
+        roughness: 0.25,
+        transparent: true,
+        opacity: 0.65
+      });
+      const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+      orbitRing.rotation.x = Math.PI / 3;
+      orbitRing.rotation.y = Math.PI / 6;
+      bottleGroup.add(orbitRing);
+
+      // Floating Botanical Dew Spheres
+      const particleGroup = new THREE.Group();
+      const dewGeo = new THREE.SphereGeometry(0.08, 16, 16);
+      const dewMat = new THREE.MeshStandardMaterial({
+        color: 0xd49a89,
+        metalness: 0.3,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.7
+      });
+
+      for (let i = 0; i < 24; i++) {
+        const dew = new THREE.Mesh(dewGeo, dewMat);
+        const angle = (i / 24) * Math.PI * 2;
+        const radius = 2.6 + Math.random() * 2.2;
+        dew.position.set(
+          Math.cos(angle) * radius,
+          (Math.random() - 0.5) * 5,
+          Math.sin(angle) * radius
+        );
+        const s = 0.5 + Math.random() * 1.1;
+        dew.scale.set(s, s, s);
+        particleGroup.add(dew);
+      }
+      scene.add(particleGroup);
+      scene.add(bottleGroup);
+
+      // Responsive Position Helper (Places bottle on right in Desktop Hero, rolls across on scroll)
+      function getHeroBaseX() {
+        return window.innerWidth >= 1024 ? 2.85 : 0;
+      }
+
+      bottleGroup.position.set(getHeroBaseX(), -0.2, 0);
+
+      // Pointer / Mouse Parallax & Drag Interaction
+      let mouseX = 0;
+      let mouseY = 0;
+      let isDragging = false;
+      let prevMouseX = 0;
+      let dragRotationY = 0;
+
+      window.addEventListener('mousemove', e => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+        if (isDragging) {
+          const deltaX = e.clientX - prevMouseX;
+          dragRotationY += deltaX * 0.012;
+          prevMouseX = e.clientX;
+        }
+      });
+
+      window.addEventListener('mousedown', e => {
+        isDragging = true;
+        prevMouseX = e.clientX;
+      });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      // Handle Window Resize
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Animation Loop with Scroll-Driven 3D Rolling Physics
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        // Normalized scroll progress (0 at top -> 1 at bottom)
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+        // 3D Rolling Transformation as user scrolls down the page
+        const baseX = getHeroBaseX();
+        const targetX = baseX * (1 - scrollProgress * 1.45) - Math.sin(scrollProgress * Math.PI) * 1.4;
+        const targetY = Math.sin(elapsed * 1.6) * 0.16 - scrollProgress * 0.6;
+        const targetScale = Math.max(0.55, 1 - scrollProgress * 0.35);
+
+        bottleGroup.position.x += (targetX - bottleGroup.position.x) * 0.08;
+        bottleGroup.position.y += (targetY - bottleGroup.position.y) * 0.08;
+        bottleGroup.scale.setScalar(targetScale);
+
+        // Continuous Rolling Rotation + Scroll Spin + Mouse Tilt
+        const targetRotY = elapsed * 0.55 + scrollProgress * Math.PI * 4 + dragRotationY + mouseX * 0.45;
+        const targetRotZ = 0.18 + scrollProgress * Math.PI * 1.5 + mouseX * 0.15;
+        const targetRotX = 0.12 + Math.sin(scrollProgress * Math.PI) * 0.65 - mouseY * 0.25;
+
+        bottleGroup.rotation.y += (targetRotY - bottleGroup.rotation.y) * 0.08;
+        bottleGroup.rotation.z += (targetRotZ - bottleGroup.rotation.z) * 0.08;
+        bottleGroup.rotation.x += (targetRotX - bottleGroup.rotation.x) * 0.08;
+
+        orbitRing.rotation.z = elapsed * 0.4;
+        particleGroup.rotation.y = -elapsed * 0.15 + scrollProgress * 2;
+        particleGroup.position.x = bottleGroup.position.x;
+
+        // Fade bottle subtly in lower sections so text stays 100% crisp
+        const opacityFactor = scrollProgress > 0.22 ? 0.32 : 0.92;
+        bodyMat.opacity += (opacityFactor - bodyMat.opacity) * 0.08;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    /**
+     * =========================================================================
+     * 11. EVENT LISTENERS & INITIALIZATION ON WINDOW LOAD
+     * =========================================================================
+     */
+    window.onload = function () {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      initScrollReveals();
+      initThreeJS();
+
+      // Search listener
+      const productSearch = document.getElementById('product-search');
+      if (productSearch) {
+        productSearch.addEventListener('input', e => {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // Quick View Modal Close Events
+      const closeModal = document.getElementById('close-modal-btn');
+      const quickModal = document.getElementById('quick-view-modal');
+      if (closeModal) closeModal.addEventListener('click', closeQuickView);
+      if (quickModal) {
+        quickModal.addEventListener('click', e => {
+          if (e.target.id === 'quick-view-modal') closeQuickView();
+        });
+      }
+
+    };
+  </script>
+  <script>
+(function(){
+/* ============ CONFIG ============ */
+const CFG={BANNER:{title:'Beauty & Personal Care Catalogues',text:'Browse the latest Colours Queen, Mila Beauté and Nature’s Essence collections'},PHONE:'8448913345',WA:'918448913345',ADMIN_EMAIL:'beautykart.work@gmail.com'};
+const LOGO='data:image/jpeg;base64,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';
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+const toast=m=>typeof showToast==='function'?showToast(m):alert(m);
+const $=s=>document.querySelector(s);
+const inp='w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta';
+const btn='px-6 py-3 rounded-full bg-espresso text-ivory text-sm font-semibold hover:bg-terracotta transition';
+const btn2='px-5 py-2.5 rounded-full border border-espresso/20 text-sm font-semibold hover:bg-cream transition';
+
+/* ============ BACKEND API ============ */
+let ST={stock:{},qr:'',upi:''},ME=null,ADMIN=false,OFFLINE=false;
+async function api(path,method,body){
+  let r;
+  try{r=await fetch(path,{method:method||'GET',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error('Cannot reach the server. Start it with "node server.js" and open http://localhost:3000')}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(d.error||'Something went wrong.');
+  return d;
+}
+const act=async fn=>{try{await fn()}catch(e){toast(e.message)}};
+const stock=id=>{const s=ST.stock[id];return s==null?(OFFLINE?50:0):s};
+const prod=id=>PRODUCTS_DATA.find(p=>p.id===id);
+const me=()=>ME;
+const cats=()=>CATEGORIES.filter(c=>c!=='All');
+async function loadState(){
+  let d;
+  try{
+    d=await api('/api/state');
+  }catch(e){
+    OFFLINE=true;
+    return;
+  }
+  PRODUCTS_DATA.splice(0,PRODUCTS_DATA.length,...d.products);
+  CATEGORIES.splice(0,CATEGORIES.length,'All',...new Set(d.products.map(p=>p.category)));
+  ST={stock:d.stock,qr:d.qr,upi:d.upi};
+  try{ME=(await api('/api/me')).user}catch(e){toast(e.message)}
+}
+async function refresh(){try{const d=await api('/api/state');PRODUCTS_DATA.splice(0,PRODUCTS_DATA.length,...d.products);CATEGORIES.splice(0,CATEGORIES.length,'All',...new Set(d.products.map(p=>p.category)));ST={stock:d.stock,qr:d.qr,upi:d.upi}}catch(e){toast('Could not refresh store data: '+e.message)}}
+
+const _add=window.addToCart;
+window.addToCart=function(id){
+  if(stock(id)<=0)return toast('Sorry, this item is out of stock.');
+  const c=cart.find(i=>i.id===id);
+  if(c&&c.qty>=stock(id))return toast('Only '+stock(id)+' left in stock.');
+  _add(id);
+};
+
+/* ============ SHELL & ROUTER ============ */
+const shell=document.createElement('div');
+shell.id='bk-page';shell.className='fixed inset-0 z-[48] bg-ivory overflow-y-auto hidden';
+shell.innerHTML=`<div class="sticky top-0 z-10 bg-ivory/95 backdrop-blur border-b border-espresso/10"><div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+<a href="#home" class="flex items-center gap-2"><img src="${LOGO}" alt="BeautyKart" class="h-11 w-11 rounded-xl object-cover"><span class="font-serif text-2xl font-bold text-espresso">Beauty<span class="text-terracotta italic">Kart</span></span></a>
+<div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium overflow-x-auto">
+<a class="px-2 py-2 hover:text-terracotta" href="#home">Home</a><a class="px-2 py-2 hover:text-terracotta" href="#catalogues">Catalogues</a><a id="bk-acc" class="px-2 py-2 hover:text-terracotta" href="#/login">Login</a></div></div></div><main id="bk-body" class="max-w-6xl mx-auto px-4 py-8"></main>`;
+document.body.appendChild(shell);
+const body=()=>$('#bk-body');
+const go=h=>{location.hash=h};
+let F={cat:'All',max:0,stock:false,sort:'',q:''};
+let adminTab='products';
+
+function route(){
+  const h=location.hash;
+  if(!h.startsWith('#/')){shell.classList.add('hidden');document.body.style.overflow='';return}
+  const [pg,arg]=h.slice(2).split('/').map(decodeURIComponent);
+  shell.classList.remove('hidden');document.body.style.overflow='hidden';shell.scrollTop=0;
+  $('#bk-acc').textContent=me()?'My Account':'Login';$('#bk-acc').href=me()?'#/profile':'#/login';
+  const R={login,signup,policy,profile,packs,categories,shop:()=>shop(arg),admin};
+  (R[pg]||(()=>shop('All')))();
+}
+window.addEventListener('hashchange',route);
+
+/* ============ PRODUCT CARD / SHOP ============ */
+function card(p){
+  const s=stock(p.id);
+  const img=p.img?`<img src="${p.img}" alt="${esc(p.name)}" class="w-full h-44 object-cover rounded-xl">`:`<div class="w-full h-44 rounded-xl bg-gradient-to-br from-cream to-sand flex items-center justify-center font-serif text-4xl text-terracotta/60">${esc(p.name[0])}</div>`;
+  return `<div class="bg-white rounded-2xl p-3 border border-espresso/10 flex flex-col gap-2">${img}
+  <div class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">${esc(p.category)}</div>
+  <div class="font-serif text-lg font-semibold leading-tight text-espresso">${esc(p.name)}</div>
+  <div class="flex items-center justify-between mt-auto"><span class="font-bold">${money(p.price)}</span>
+  ${s>0?`<button class="${btn} !py-2 !px-4 !text-xs" onclick="addToCart('${p.id}')">Add to bag</button>`:'<span class="text-xs font-semibold text-red-600">Out of stock</span>'}</div></div>`;
+}
+function shop(cat){
+  if(cat)F.cat=cat;
+  body().innerHTML=`<h1 class="font-serif text-4xl font-bold mb-6">Shop</h1>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6 bg-white p-4 rounded-2xl border border-espresso/10">
+  <input id="f-q" placeholder="Search products" class="${inp}" value="${esc(F.q)}" oninput="BK.f()">
+  <select id="f-cat" class="${inp}" onchange="BK.f()">${CATEGORIES.map(c=>`<option ${c===F.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <select id="f-max" class="${inp}" onchange="BK.f()"><option value="0">Any price</option>${[500,1000,2000,3000].map(v=>`<option value="${v}" ${F.max==v?'selected':''}>Under ${money(v)}</option>`).join('')}</select>
+  <select id="f-sort" class="${inp}" onchange="BK.f()"><option value="">Sort: Featured</option><option value="a" ${F.sort=='a'?'selected':''}>Price: Low to High</option><option value="d" ${F.sort=='d'?'selected':''}>Price: High to Low</option></select>
+  <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="f-st" ${F.stock?'checked':''} onchange="BK.f()"> In stock only</label></div>
+  <div id="bk-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>`;
+  grid();
+}
+function grid(){
+  let l=PRODUCTS_DATA.filter(p=>(F.cat==='All'||p.category===F.cat)&&(!F.max||p.price<=F.max)&&(!F.stock||stock(p.id)>0)&&p.name.toLowerCase().includes(F.q.toLowerCase()));
+  if(F.sort)l.sort((a,b)=>F.sort==='a'?a.price-b.price:b.price-a.price);
+  $('#bk-grid').innerHTML=l.map(card).join('')||'<p class="col-span-full text-center text-cocoa py-10">No products match your filters.</p>';
+}
+function categories(){
+  body().innerHTML=`<h1 class="font-serif text-4xl font-bold mb-6">All Categories</h1><div class="grid grid-cols-2 md:grid-cols-3 gap-4">`+
+  cats().map(c=>`<a href="#/shop/${encodeURIComponent(c)}" class="rounded-2xl p-8 bg-gradient-to-br from-cream to-sand border border-espresso/10 hover:shadow-lg transition"><div class="font-serif text-2xl font-semibold">${esc(c)}</div><div class="text-sm text-cocoa mt-1">${PRODUCTS_DATA.filter(p=>p.category===c).length} products</div></a>`).join('')+'</div>';
+}
+
+/* ============ AUTH ============ */
+function login(){
+  body().innerHTML=`<div class="max-w-md mx-auto bg-white rounded-3xl p-8 border border-espresso/10"><h1 class="font-serif text-3xl font-bold mb-6">Welcome back</h1>
+  <div class="space-y-4"><input id="l-e" type="email" placeholder="Email" class="${inp}"><input id="l-p" type="password" placeholder="Password" class="${inp}">
+  <button class="${btn} w-full" onclick="BK.login()">Login</button></div>
+  <p class="text-sm mt-5 text-center">New here? <a class="text-terracotta font-semibold" href="#/signup">Create an account</a></p></div>`;
+}
+function signup(){
+  body().innerHTML=`<div class="max-w-lg mx-auto bg-white rounded-3xl p-8 border border-espresso/10"><h1 class="font-serif text-3xl font-bold mb-6">Create your account</h1>
+  <div class="space-y-4"><input id="s-n" placeholder="Full name" class="${inp}" autocomplete="name"><input id="s-e" type="email" placeholder="Gmail / Email" class="${inp}" autocomplete="email">
+  <input id="s-ph" type="tel" placeholder="Mobile number (10 digits)" class="${inp}" autocomplete="tel"><textarea id="s-a" rows="3" placeholder="Full delivery address with pincode" class="${inp}"></textarea>
+  <input id="s-p" type="password" placeholder="Create password (min 6 characters)" class="${inp}">
+  <label class="flex items-start gap-2 text-sm"><input type="checkbox" id="s-c" class="mt-1"><span>I agree to the <a href="#/policy" class="text-terracotta font-semibold underline">Privacy, Returns &amp; Terms policy</a></span></label>
+  <button class="${btn} w-full" onclick="BK.signup()">Sign up</button></div>
+  <p class="text-sm mt-5 text-center">Already registered? <a class="text-terracotta font-semibold" href="#/login">Login</a></p></div>`;
+}
+function policy(){
+  body().innerHTML=`<article class="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-espresso/10 space-y-6 text-sm leading-relaxed text-cocoa">
+  <header class="border-b border-espresso/10 pb-6">
+    <p class="text-xs uppercase tracking-[.25em] text-terracotta font-bold">BeautyKart Store Policies</p>
+    <h1 class="font-serif text-4xl font-bold text-espresso mt-2">Terms, Privacy &amp; Store Policies</h1>
+    <p class="text-xs text-cocoa/65 mt-2">Effective 28 November 2026</p>
+  </header>
+  <div class="grid sm:grid-cols-2 gap-3 rounded-2xl bg-cream/70 p-5">
+    <p><b class="text-espresso">Returns and exchanges:</b> Not accepted; all sales are final.</p>
+    <p><b class="text-espresso">Cash on Delivery:</b> Not available.</p>
+    <p><b class="text-espresso">Refunds:</b> Only verified damaged, wrong or undelivered items.</p>
+    <p><b class="text-espresso">Cancellation:</b> Free until the order ships.</p>
+    <p><b class="text-espresso">Delivery:</b> Approximately 3–7 business days.</p>
+    <p><b class="text-espresso">Support:</b> ${CFG.ADMIN_EMAIL} · +91 ${CFG.PHONE} · Monday–Saturday, 10 AM–6 PM.</p>
+  </div>
+  <section><h2 class="font-semibold text-xl text-espresso">1. Terms of Use</h2><p>By browsing or buying on BeautyKart, you accept these terms. You are 18 or older, or shop with a parent or guardian's consent. You agree to provide true and current details, keep account credentials private, and accept responsibility for activity on your account. Accounts may be suspended for fraud, abuse or unlawful activity. We may update these terms at any time; continued use after an update means you accept the revised terms.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">2. Privacy Policy</h2><p>We collect name, email, phone number, delivery and billing address, order history, device details and cookie data. We use this information to process and deliver orders, provide support, prevent fraud, improve the site and, where you agree, send offers. You may unsubscribe from marketing at any time. Your information is shared only with couriers, payment processors and service providers that need it to complete an order, or with authorities when required by law. We do not sell personal data. We use appropriate encryption and access controls, though no online system is completely risk-free. To view, correct or delete your data, email ${CFG.ADMIN_EMAIL}.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">3. Cookie Policy</h2><p>Cookies keep you signed in, hold cart information, help us understand traffic and personalise content. Blocking cookies in your browser may prevent checkout or login from working.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">4. Payment Policy</h2><ul class="list-disc pl-5 space-y-1"><li>Prepaid orders only. Cash on Delivery is not available.</li><li>UPI payments are accepted through the configured checkout and secure third-party payment methods when enabled.</li><li>Every order must be paid in full at checkout. BeautyKart never intentionally stores card or payment credentials.</li><li>Prices are shown in INR and include taxes unless expressly stated otherwise.</li><li>If money is deducted but an order is not confirmed, it is normally reversed by the bank within 5–7 business days. Contact support if it is not reversed.</li></ul></section>
+  <section><h2 class="font-semibold text-xl text-espresso">5. Shipping and Delivery Policy</h2><ul class="list-disc pl-5 space-y-1"><li>Orders are normally dispatched within 1–2 business days.</li><li>Delivery generally takes 3–7 business days, depending on destination pin code.</li><li>Shipping fees are shown at checkout. Any free-shipping threshold will be shown at checkout before payment.</li><li>Tracking details are provided by email or SMS after dispatch where available.</li><li>Weather, strikes, courier disruptions and other events outside our reasonable control may cause delays.</li><li>Check the parcel before accepting it. If it is damaged or opened, refuse it or record a short unboxing video and contact us immediately.</li></ul></section>
+  <section><h2 class="font-semibold text-xl text-espresso">6. No Return Policy</h2><p>Every sale is final. We do not accept returns or exchanges for change of mind, colour or shade preference, personal preference or finding an item cheaper elsewhere. Read descriptions, catalogue details and images before ordering.</p><p class="mt-2"><b class="text-espresso">Damaged, defective or wrong item:</b> Email ${CFG.ADMIN_EMAIL} within 48 hours of delivery with the order number and clear photos or an unboxing video. If the issue is verified, we may provide a replacement or refund.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">7. Refund Policy</h2><ul class="list-disc pl-5 space-y-1"><li>No refunds are offered for change of mind because returns are not accepted.</li><li>Refunds apply to verified damaged, defective or wrong items that cannot be replaced, cancelled orders or payments charged without an order being placed.</li><li>Approved refunds are returned to the original payment method within 5–7 business days of approval.</li></ul></section>
+  <section><h2 class="font-semibold text-xl text-espresso">8. Cancellation Policy</h2><p>Orders may be cancelled without charge before dispatch by contacting ${CFG.ADMIN_EMAIL} or +91 ${CFG.PHONE}. After dispatch, cancellation is not available. We may cancel an order for stock shortage, pricing error or suspected fraud and will refund the full amount.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">9. Product and Pricing Information</h2><p>We work to keep listings accurate. If a price or description is incorrect, we may cancel the affected order and issue a refund. Colours may appear differently on different screens. Offers are time-limited and may change without notice.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">10. Seller Policy</h2><p>Third-party sellers must list genuine products and dispatch orders on time. Counterfeit, banned or illegal goods are prohibited. BeautyKart is a platform, not the seller in third-party transactions where applicable, and may assist in dispute resolution.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">11. Acceptable Use</h2><p>Users must not post false or harmful content, hack or overload the site, scrape data, impersonate others or place fraudulent orders.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">12. Intellectual Property</h2><p>BeautyKart logos, text, images and designs belong to BeautyKart or their respective licensors. They may not be copied or reused without written permission.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">13. Reviews and User Content</h2><p>By posting a review or user content, you permit BeautyKart to display it. Abusive, false or unlawful content may be removed.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">14. Limitation of Liability</h2><p>The site and products are provided as is, subject to applicable law. Where permitted, BeautyKart is not liable for indirect or consequential loss. Total liability for an order is limited to the amount paid for that order.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">15. Disclaimer</h2><p>We cannot guarantee uninterrupted or error-free operation. BeautyKart is not responsible for content on third-party websites that we link to.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">16. Grievance Redressal</h2><div class="grid sm:grid-cols-2 gap-2"><p><b class="text-espresso">Grievance Officer:</b> Ankush</p><p><b class="text-espresso">Email:</b> ${CFG.ADMIN_EMAIL}</p><p><b class="text-espresso">Phone:</b> +91 ${CFG.PHONE}</p><p><b class="text-espresso">Address:</b> Main Market, Sant Nagar, Delhi 110084</p><p><b class="text-espresso">Hours:</b> Monday–Saturday, 10 AM–6 PM</p></div><p class="mt-3">Complaints are acknowledged within 48 hours and we aim to resolve them within 30 days.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">17. Governing Law</h2><p>These policies are governed by the laws of India. Disputes are subject to the courts of Delhi, subject to applicable consumer-law rights.</p></section>
+  <section><h2 class="font-semibold text-xl text-espresso">18. Contact Us</h2><p>BeautyKart<br>Main Market, Sant Nagar, Delhi 110084<br>Email: ${CFG.ADMIN_EMAIL}<br>Phone: +91 ${CFG.PHONE}</p></section>
+  <p class="text-xs italic border-t border-espresso/10 pt-5">Please have these policies reviewed by a qualified legal professional before public commercial launch.</p>
+  </article>`;
+}
+
+/* ============ PROFILE ============ */
+async function profile(){
+  const u=me();if(!u)return go('#/login');
+  let all=[];try{all=(await api('/api/orders')).orders}catch(e){toast(e.message)}all.sort((a,b)=>b.at-a.at);
+  const cur=all.filter(o=>['Placed','Confirmed','Shipped'].includes(o.status));
+  const row=o=>{const can=o.status==='Placed'&&Date.now()-o.at<864e5;
+    return `<div class="bg-white rounded-2xl p-5 border border-espresso/10"><div class="flex flex-wrap justify-between gap-2"><b>Order #${o.id}</b><span class="text-xs font-semibold px-3 py-1 rounded-full ${o.status==='Cancelled'?'bg-red-100 text-red-700':'bg-cream text-terracotta'}">${o.status==='Placed'?'Placed · verifying payment':o.status}</span></div>
+    <p class="text-xs text-cocoa my-1">${new Date(o.at).toLocaleString('en-IN')}</p><ul class="text-sm my-2">${o.items.map(i=>`<li>${esc(i.name)} × ${i.qty}</li>`).join('')}</ul>
+    <div class="flex items-center justify-between"><b>${money(o.total)}</b>${can?`<button class="${btn2} !text-red-700" onclick="BK.cancel('${o.id}')">Cancel order</button>`:''}</div></div>`};
+  body().innerHTML=`<div class="flex flex-wrap justify-between items-center mb-6"><h1 class="font-serif text-4xl font-bold">Hello, ${esc(u.name.split(' ')[0])}</h1><button class="${btn2}" onclick="BK.logout()">Logout</button></div>
+  <div class="grid lg:grid-cols-3 gap-6"><div class="lg:col-span-2 space-y-6">
+  <section><h2 class="font-serif text-2xl font-semibold mb-3">Current orders</h2><div class="space-y-3">${cur.map(row).join('')||'<p class="text-cocoa text-sm">No active orders.</p>'}</div></section>
+  <section><h2 class="font-serif text-2xl font-semibold mb-3">Order history</h2><div class="space-y-3">${all.map(row).join('')||'<p class="text-cocoa text-sm">No orders yet.</p>'}</div></section></div>
+  <aside class="space-y-4"><div class="bg-white rounded-2xl p-5 border border-espresso/10 text-sm"><h3 class="font-semibold mb-2">My details</h3><p>${esc(u.email)}<br>${esc(u.phone)}<br>${esc(u.address)}</p></div>
+  <div class="bg-espresso text-ivory rounded-2xl p-5 text-sm space-y-2"><h3 class="font-semibold">Customer service</h3><p>Need help with an order? We reply fast.</p>
+  <a class="block hover:text-rosegold" href="tel:+91${CFG.PHONE}">Call +91 ${CFG.PHONE}</a><a class="block hover:text-rosegold" target="_blank" href="https://wa.me/${CFG.WA}">WhatsApp us</a><a class="block hover:text-rosegold" href="mailto:${CFG.ADMIN_EMAIL}">${CFG.ADMIN_EMAIL}</a></div></aside></div>`;
+}
+
+/* ============ PACK BUILDER ============ */
+const pack=()=>L('bk_pack',{});
+function packs(){
+  const pk=pack();
+  const tot=Object.entries(pk).reduce((s,[id,q])=>s+(prod(id)?prod(id).price*q:0),0),cnt=Object.values(pk).reduce((a,b)=>a+b,0);
+  body().innerHTML=`<h1 class="font-serif text-4xl font-bold mb-2">Build Your Own Pack</h1><p class="text-cocoa mb-6">Pick any items and quantities to create your personal BeautyKart pack.</p>
+  <div class="grid md:grid-cols-2 gap-3 mb-28">${PRODUCTS_DATA.map(p=>`<div class="bg-white rounded-2xl p-4 border border-espresso/10 flex items-center gap-4">
+  ${p.img?`<img src="${p.img}" class="w-16 h-16 rounded-xl object-cover">`:`<div class="w-16 h-16 rounded-xl bg-cream flex items-center justify-center font-serif text-2xl text-terracotta">${esc(p.name[0])}</div>`}
+  <div class="flex-1"><div class="font-semibold text-sm leading-tight">${esc(p.name)}</div><div class="text-sm text-terracotta font-bold">${money(p.price)}</div></div>
+  ${stock(p.id)>0?`<div class="flex items-center gap-2"><button class="w-8 h-8 rounded-full bg-cream font-bold" onclick="BK.pk('${p.id}',-1)">−</button><span class="w-5 text-center text-sm font-semibold">${pk[p.id]||0}</span><button class="w-8 h-8 rounded-full bg-espresso text-white font-bold" onclick="BK.pk('${p.id}',1)">+</button></div>`:'<span class="text-xs text-red-600 font-semibold">Out of stock</span>'}</div>`).join('')}</div>
+  <div class="fixed bottom-0 left-0 right-0 bg-ivory border-t border-espresso/10 p-4"><div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3"><div><b>${cnt} items</b> · <span class="font-serif text-2xl font-bold">${money(tot)}</span></div>
+  <div class="flex gap-2"><button class="${btn2}" onclick="BK.packCart()">Add pack to bag</button><button class="${btn}" onclick="BK.packBuy()">Buy now</button></div></div></div>`;
+}
+
+/* ============ CHECKOUT (UPI) ============ */
+let pend=null;
+function startCheckout(items,src){
+  if(!items.length)return toast('Nothing to buy yet.');
+  if(!me()){toast('Please login or sign up to place your order.');if(typeof closeCartDrawer==='function')closeCartDrawer();return go('#/login')}
+  pend={items,src,coupon:''};if(typeof closeCartDrawer==='function')closeCartDrawer();
+  if(location.hash==='#/checkout')checkout();else go('#/checkout');
+}
+const totals=()=>{const sub=pend.items.reduce((s,i)=>s+prod(i.id).price*i.qty,0);const off=pend.coupon==='GLOW15'?Math.round(sub*.15):0;return{sub,off,total:sub-off}};
+function checkout(){
+  if(!pend)return go('#/shop');const u=me(),t=totals();
+  const qr=ST.qr;const upi=ST.upi;const paymentReady=Boolean(qr||upi);
+  body().innerHTML=`<h1 class="font-serif text-4xl font-bold mb-6">Checkout</h1><div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white rounded-2xl p-6 border border-espresso/10 space-y-3"><h2 class="font-semibold">Order summary</h2>
+  ${pend.items.map(i=>`<div class="flex justify-between text-sm"><span>${esc(prod(i.id).name)} × ${i.qty}</span><span>${money(prod(i.id).price*i.qty)}</span></div>`).join('')}
+  <div class="flex gap-2"><input id="c-code" placeholder="Coupon code" class="${inp}" value="${pend.coupon}"><button class="${btn2}" onclick="BK.coupon()">Apply</button></div>
+  ${t.off?`<div class="flex justify-between text-sm text-green-700"><span>Discount (GLOW15)</span><span>−${money(t.off)}</span></div>`:''}
+  <div class="flex justify-between font-bold text-lg border-t pt-3"><span>Total</span><span>${money(t.total)}</span></div>
+  <label class="text-xs font-semibold uppercase">Delivery address</label><textarea id="c-addr" rows="3" class="${inp}">${esc(u.address)}</textarea></div>
+  <div class="bg-white rounded-2xl p-6 border border-espresso/10 space-y-4 text-center"><h2 class="font-semibold">Scan &amp; pay ${money(t.total)}</h2>
+  ${qr?`<img src="${qr}" alt="UPI QR" class="mx-auto w-56 h-56 object-contain rounded-xl border">`:`<div class="mx-auto w-56 h-56 rounded-xl border-2 border-dashed border-espresso/20 flex items-center justify-center text-xs text-cocoa p-4">${paymentReady?'QR code not added. Use the UPI payment button below.':'UPI payments are not configured. Admin: add a QR code or UPI ID under Settings.'}</div>`}
+  <p class="text-xs text-cocoa">Works with Google Pay · PhonePe · Paytm · BHIM · any UPI app</p>
+  ${upi?`<a class="${btn2} inline-block" href="upi://pay?pa=${encodeURIComponent(upi)}&pn=BeautyKart&am=${t.total}&cu=INR">Pay with UPI app (mobile)</a>`:''}
+  ${!paymentReady?'<p role="alert" class="text-xs text-red-700">Checkout is disabled until the store configures a payment method.</p>':''}
+  <input id="c-utr" placeholder="Enter UPI transaction ID after paying" class="${inp}" ${paymentReady?'':'disabled'}><button class="${btn} w-full ${paymentReady?'':'opacity-50 cursor-not-allowed'}" onclick="BK.place()" ${paymentReady?'':'disabled'}>I've paid — Place order</button></div></div>`;
+}
+
+/* ============ ADMIN ============ */
+async function admin(){
+  if(!ADMIN){try{await api('/api/admin/me');ADMIN=true}catch(e){}}
+  let AO=[],inbox={inquiries:[],subscribers:[]};
+  if(ADMIN&&adminTab==='orders'){try{AO=(await api('/api/admin/orders')).orders}catch(e){ADMIN=false}}
+  if(ADMIN&&adminTab==='inquiries'){try{inbox=await api('/api/admin/inbox')}catch(e){ADMIN=false}}
+  if(!ADMIN){
+    body().innerHTML=`<div class="max-w-sm mx-auto bg-white rounded-3xl p-8 border border-espresso/10"><h1 class="font-serif text-3xl font-bold mb-5">Admin Portal</h1><input id="a-p" type="password" placeholder="Admin password" class="${inp} mb-4"><button class="${btn} w-full" onclick="BK.adminLogin()">Enter</button></div>`;return}
+  const tabs=['products','add','orders','inquiries','settings'];
+  let h=`<div class="flex flex-wrap items-center justify-between mb-6 gap-3"><h1 class="font-serif text-4xl font-bold">Admin Portal</h1><div class="flex gap-2 flex-wrap">${tabs.map(t=>`<button class="${t===adminTab?btn:btn2}" onclick="BK.tab('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}<button class="${btn2}" onclick="BK.adminLogout()">Exit</button></div></div>`;
+  if(adminTab==='products')h+=`<div class="bg-white rounded-2xl border border-espresso/10 overflow-x-auto"><table class="w-full text-sm"><tr class="text-left bg-cream"><th class="p-3">Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>${PRODUCTS_DATA.map(p=>`<tr class="border-t"><td class="p-3">${esc(p.name)}</td><td>${esc(p.category)}</td><td><input type="number" min="1" value="${p.price}" class="w-24 px-2 py-1 border rounded-lg" onchange="BK.setPrice('${p.id}',this.value)"></td><td><input type="number" min="0" value="${stock(p.id)}" class="w-20 px-2 py-1 border rounded-lg" onchange="BK.setStock('${p.id}',this.value)"></td><td><button class="text-red-600 text-xs font-semibold" onclick="BK.del('${p.id}')">Delete</button></td></tr>`).join('')}</table></div>`;
+  if(adminTab==='add')h+=`<div class="max-w-lg bg-white rounded-2xl p-6 border border-espresso/10 space-y-3"><input id="n-n" placeholder="Product name" class="${inp}"><input id="n-c" list="cl" placeholder="Category (pick or type new)" class="${inp}"><datalist id="cl">${cats().map(c=>`<option>${esc(c)}</option>`).join('')}</datalist>
+  <div class="grid grid-cols-2 gap-3"><input id="n-p" type="number" min="1" placeholder="Price ₹" class="${inp}"><input id="n-s" type="number" min="0" placeholder="Stock qty" class="${inp}"></div><textarea id="n-d" rows="3" placeholder="Description" class="${inp}"></textarea>
+  <label class="text-xs font-semibold uppercase">Product picture</label><input id="n-i" type="file" accept="image/*" class="text-sm"><button class="${btn} w-full" onclick="BK.addProd()">Add product</button></div>`;
+  if(adminTab==='orders'){const o=AO;h+=`<div class="space-y-3">${o.map(x=>`<div class="bg-white rounded-2xl p-4 border border-espresso/10 text-sm"><div class="flex flex-wrap justify-between gap-2"><b>#${x.id} · ${esc(x.name)} · ${money(x.total)}</b><select class="px-2 py-1 border rounded-lg" onchange="BK.status('${x.id}',this.value)">${['Placed','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div><p class="text-cocoa mt-1">${esc(x.email)} · ${esc(x.phone)}<br>${esc(x.address)}<br>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join(', ')}<br>UTR: ${esc(x.utr)}${x.status==='Placed'?' <b class="text-terracotta">(verify payment, then set Confirmed)</b>':''}</p></div>`).join('')||'<p>No orders yet.</p>'}</div>`}
+  if(adminTab==='inquiries')h+=`<div class="grid lg:grid-cols-2 gap-6"><section><h2 class="font-serif text-2xl font-semibold mb-3">Franchise inquiries</h2><div class="space-y-3">${inbox.inquiries.map(i=>`<article class="bg-white rounded-2xl p-4 border border-espresso/10 text-sm"><div class="flex flex-wrap justify-between gap-2"><b>${esc(i.name)} · ${esc(i.city)}</b><select class="px-2 py-1 border rounded-lg" onchange="BK.inquiryStatus('${i.id}',this.value)">${['New','Contacted','Closed'].map(s=>`<option ${s===i.status?'selected':''}>${s}</option>`).join('')}</select></div><p class="text-cocoa mt-2">${esc(i.email)} · ${esc(i.phone)}<br>${esc(i.format)}<br>${esc(i.message)}<br>${new Date(i.at).toLocaleString('en-IN')}</p></article>`).join('')||'<p class="text-sm text-cocoa">No inquiries yet.</p>'}</div></section><section><h2 class="font-serif text-2xl font-semibold mb-3">Newsletter subscribers (${inbox.subscribers.length})</h2><div class="bg-white rounded-2xl border border-espresso/10 divide-y">${inbox.subscribers.map(s=>`<div class="p-3 text-sm flex justify-between gap-3"><span>${esc(s.email)}</span><span class="text-xs text-cocoa">${new Date(s.at).toLocaleDateString('en-IN')}</span></div>`).join('')||'<p class="p-4 text-sm text-cocoa">No subscribers yet.</p>'}</div></section></div>`;
+  if(adminTab==='settings')h+=`<div class="max-w-lg bg-white rounded-2xl p-6 border border-espresso/10 space-y-3"><label class="text-xs font-semibold uppercase">Payment QR code image</label><input id="q-i" type="file" accept="image/*" class="text-sm"><button class="${btn2}" onclick="BK.saveQR()">Save QR</button>
+  <label class="text-xs font-semibold uppercase block pt-3">UPI ID (optional, for "Pay with UPI app")</label><input id="q-u" class="${inp}" value="${esc(ST.upi)}" placeholder="name@bank"><button class="${btn2}" onclick="BK.saveUPI()">Save UPI ID</button></div>`;
+  body().innerHTML=h;
+}
+function readImg(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)}
+
+/* ============ ACTIONS (called from buttons) ============ */
+window.BK={
+  f(){F.q=$('#f-q').value;F.cat=$('#f-cat').value;F.max=+$('#f-max').value;F.sort=$('#f-sort').value;F.stock=$('#f-st').checked;grid()},
+  signup(){act(async()=>{
+    const v=id=>$(id).value.trim(),ph=v('#s-ph');
+    if(!/^[6-9]\d{9}$/.test(ph))return toast('Enter a valid 10-digit mobile number.');
+    ME=(await api('/api/signup','POST',{name:v('#s-n'),email:v('#s-e'),phone:ph,address:v('#s-a'),password:$('#s-p').value,policy:$('#s-c').checked})).user;
+    toast('Account created. Welcome to BeautyKart!');go(pend?'#/checkout':'#/profile');
+  })},
+  login(){act(async()=>{ME=(await api('/api/login','POST',{email:$('#l-e').value,password:$('#l-p').value})).user;toast('Logged in.');go(pend?'#/checkout':'#/profile')})},
+  logout(){act(async()=>{await api('/api/logout','POST');ME=null;toast('Logged out.');go('#home')})},
+  pk(id,d){const pk=L('bk_pack',{});pk[id]=Math.max(0,Math.min(stock(id),(pk[id]||0)+d));if(!pk[id])delete pk[id];S('bk_pack',pk);packs()},
+  packCart(){const e=Object.entries(pack());if(!e.length)return toast('Add some items first.');e.forEach(([id,q])=>{for(let i=0;i<q;i++)addToCart(id)});toast('Pack added to your bag.')},
+  packBuy(){startCheckout(Object.entries(pack()).map(([id,qty])=>({id,qty})),'pack')},
+  coupon(){const c=$('#c-code').value.trim().toUpperCase();if(c&&c!=='GLOW15')return toast('Invalid coupon code.');pend.coupon=c;toast(c?'Coupon will be checked when you place the order.':'Coupon removed.');checkout()},
+  place(){act(async()=>{
+    if(!ST.qr&&!ST.upi)return toast('Checkout is unavailable until the store configures a payment method.');
+    const utr=$('#c-utr').value.trim(),addr=$('#c-addr').value.trim();
+    if(utr.length<8)return toast('Enter your UPI transaction ID after paying.');
+    const d=await api('/api/orders','POST',{items:pend.items.map(i=>({id:i.id,qty:i.qty})),address:addr,utr,coupon:pend.coupon});
+    if(pend.src==='cart'){cart.length=0;updateCartUI()}else S('bk_pack',{});
+    toast('Order #'+d.order.id+' placed. Track its status in My Account.');pend=null;await refresh();if(typeof renderProducts==='function')renderProducts();go('#/profile');
+  })},
+  cancel(id){if(!confirm('Cancel this order?'))return;act(async()=>{await api('/api/orders/'+id+'/cancel','POST');toast('Order cancelled.');await refresh();profile()})},
+  adminLogin(){act(async()=>{await api('/api/admin/login','POST',{password:$('#a-p').value});ADMIN=true;admin()})},
+  adminLogout(){act(async()=>{await api('/api/admin/logout','POST');ADMIN=false;go('#home')})},
+  tab(t){adminTab=t;admin()},
+  setStock(id,v){act(async()=>{await api('/api/admin/products/'+id,'PATCH',{stock:v});ST.stock[id]=parseInt(v)||0;toast('Stock updated.')})},
+  setPrice(id,v){act(async()=>{await api('/api/admin/products/'+id,'PATCH',{price:v});prod(id).price=+v;toast('Price updated.')})},
+  del(id){if(!confirm('Delete this product?'))return;act(async()=>{await api('/api/admin/products/'+id,'DELETE');await refresh();admin()})},
+  status(id,s){act(async()=>{await api('/api/admin/orders/'+id,'PATCH',{status:s});toast('Status updated.');admin()})},
+  inquiryStatus(id,s){act(async()=>{await api('/api/admin/inquiries/'+id,'PATCH',{status:s});toast('Inquiry status updated.');admin()})},
+  addProd(){
+    const f=$('#n-i').files[0];
+    const save=img=>act(async()=>{
+      await api('/api/admin/products','POST',{name:$('#n-n').value,category:$('#n-c').value,price:$('#n-p').value,stock:$('#n-s').value,description:$('#n-d').value,img});
+      await refresh();if(typeof renderProducts==='function')renderProducts();toast('Product added.');adminTab='products';admin()});
+    f?readImg(f,600,save):save('');
+  },
+  saveQR(){const f=$('#q-i').files[0];if(!f)return toast('Choose the QR image first.');readImg(f,700,d=>act(async()=>{await api('/api/admin/settings','POST',{qr:d});ST.qr=d;toast('QR saved.')}))},
+  saveUPI(){act(async()=>{const v=$('#q-u').value.trim();await api('/api/admin/settings','POST',{upi:v});ST.upi=v;toast('UPI ID saved.')})}
+};
+
+document.addEventListener('submit',e=>{
+  if(e.target.id==='franchise-form'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const form=e.target;
+    act(async()=>{
+      await api('/api/inquiries','POST',{
+        name:$('#inquiry-name').value.trim(),phone:$('#inquiry-phone').value.trim(),
+        email:$('#inquiry-email').value.trim(),city:$('#inquiry-city').value.trim(),
+        format:$('#inquiry-format').value,message:$('#inquiry-message').value.trim()
+      });
+      form.reset();toast('Thank you. Your franchise inquiry has been received.');
+    });
+  }else if(e.target.id==='newsletter-form'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const form=e.target;
+    act(async()=>{
+      await api('/api/newsletter','POST',{email:$('#newsletter-email').value.trim()});
+      form.reset();toast('You are subscribed to BeautyKart catalogue updates.');
+    });
+  }
+},true);
+
+/* ============ HOME PAGE EXTRAS + BRANDING ============ */
+function init(){
+  document.querySelectorAll('a[href="#home"]').forEach(a=>{if(/Kart/.test(a.textContent)){const f=a.closest('footer');
+    a.innerHTML=`<img src="${LOGO}" alt="BeautyKart logo" class="${f?'h-16 w-16':'h-11 w-11'} rounded-xl object-cover"><span class="font-serif text-2xl sm:text-3xl font-bold ${f?'text-ivory':'text-espresso'}">Beauty<span class="${f?'text-rosegold':'text-terracotta'} italic">Kart</span></span>`}});
+  const L2=[['Account','#/login']];
+  const nav=$('header nav'),mob=$('.mobile-nav-link');
+  if(nav)L2.forEach(([t,h])=>nav.insertAdjacentHTML('beforeend',`<a href="${h}" class="nav-link text-sm font-medium text-espresso hover:text-terracotta transition-colors">${t}</a>`));
+  if(mob)L2.forEach(([t,h])=>mob.parentElement.insertAdjacentHTML('beforeend',`<a href="${h}" class="mobile-nav-link block py-2 text-base font-medium text-espresso hover:text-terracotta">${t}</a>`));
+  const ft=$('footer ul');if(ft)ft.insertAdjacentHTML('beforeend','<li><a href="#/policy" class="hover:text-rosegold transition">Policies</a></li><li><a href="#/admin" class="hover:text-rosegold transition">Admin</a></li>');
+  route();
+}
+(async function boot(){
+  if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
+  await loadState();cart.length=0;updateCartUI();
+  if(typeof renderProducts==='function'){if(typeof renderCategories==='function')renderCategories();renderProducts()}
+  init();
+})();
+
+/* send "Proceed to checkout" into our UPI checkout */
+window.addEventListener('hashchange',()=>{if(location.hash==='#/checkout'){shell.classList.remove('hidden');checkout()}});
+const _route=route;
+})();
+
+  </script>
+
+<script>
+/* Searchable, keyboard-accessible catalogue reader */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cards = $('catalogue-cards');
+  const search = $('catalogue-search');
+  const results = $('catalogue-search-results');
+  const status = $('catalogue-search-status');
+  const reader = $('catalogue-reader');
+  const pageRange = (first, last) => Array.from({length: last - first + 1}, (_, index) => first + index);
+  const catalogueSections = {
+    'colors-queen': [
+      {id:'nails',name:'Nails',pages:pageRange(7,23)},
+      {id:'lips',name:'Lips',pages:[...pageRange(24,56),109,125]},
+      {id:'eyes',name:'Eyes',pages:[6,...pageRange(54,56),...pageRange(87,109)]},
+      {id:'face',name:'Face makeup',pages:[3,...pageRange(57,80)]},
+      {id:'skincare',name:'Skincare',pages:[4,81,82,84,85,86]},
+      {id:'hair',name:'Hair & styling',pages:[110,...pageRange(118,122)]},
+      {id:'tools',name:'Brushes & tools',pages:[5,...pageRange(110,117),...pageRange(123,124)]},
+      {id:'traditional',name:'Traditional beauty',pages:[83]}
+    ],
+    'mila-beaute': [
+      {id:'face',name:'Face makeup',pages:pageRange(6,24)},
+      {id:'lips',name:'Lips',pages:pageRange(26,46)},
+      {id:'eyes',name:'Eyes',pages:pageRange(49,53)},
+      {id:'nails',name:'Nails',pages:pageRange(55,64)},
+      {id:'sindoor',name:'Sindoor',pages:pageRange(66,68)}
+    ],
+    'natures-essence': [
+      {id:'skincare',name:'Skincare',pages:[...pageRange(5,16),...pageRange(18,26)]},
+      {id:'hair-removal',name:'Hair removal',pages:[17]},
+      {id:'body-care',name:'Body care',pages:pageRange(27,31)}
+    ]
+  };
+  let catalogues = [];
+  let currentCatalogue = null;
+  let currentSection = null;
+  let currentPages = [];
+  let currentPage = 0;
+  let previousFocus = null;
+
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+  const openReader = (catalogueId, pageNumber = 1, sectionId = null) => {
+    const item = catalogues.find(c => c.id === catalogueId);
+    if (!item) return;
+    currentCatalogue = item;
+    currentSection = (catalogueSections[catalogueId] || []).find(section => section.id === sectionId) || null;
+    currentPages = currentSection
+      ? item.pages.filter(page => currentSection.pages.includes(page.number))
+      : item.pages;
+    const pageIndex = currentPages.findIndex(page => page.number === pageNumber);
+    currentPage = pageIndex >= 0 ? pageIndex : 0;
+    previousFocus = document.activeElement;
+    reader.classList.remove('hidden');
+    reader.classList.remove('is-closing');
+    document.body.style.overflow = 'hidden';
+    renderReader();
+    requestAnimationFrame(() => {
+      reader.classList.add('is-open');
+      $('catalogue-reader-close').focus();
+    });
+  };
+  const renderReader = () => {
+    if (!currentCatalogue) return;
+    const page = currentPages[currentPage];
+    $('catalogue-reader-title').textContent = currentSection
+      ? `${currentCatalogue.name} — ${currentSection.name}`
+      : currentCatalogue.name;
+    $('catalogue-reader-page').textContent = currentSection
+      ? `${currentSection.name} · Page ${currentPage + 1} of ${currentPages.length} (catalogue page ${page.number})`
+      : `Page ${page.number} of ${currentCatalogue.pageCount}`;
+    $('catalogue-reader-counter').textContent = `${currentPage + 1} / ${currentPages.length}`;
+    const image = $('catalogue-reader-image');
+    image.src = page.image;
+    image.alt = `${currentCatalogue.name}, catalogue page ${page.number}`;
+    image.classList.remove('catalogue-reader-image-enter');
+    void image.offsetWidth;
+    image.classList.add('catalogue-reader-image-enter');
+    $('catalogue-prev').disabled = currentPage === 0;
+    $('catalogue-next').disabled = currentPage === currentPages.length - 1;
+  };
+  const closeReader = () => {
+    if (reader.classList.contains('is-closing')) return;
+    reader.classList.remove('is-open');
+    reader.classList.add('is-closing');
+    setTimeout(() => {
+      reader.classList.add('hidden');
+      reader.classList.remove('is-closing');
+      document.body.style.overflow = '';
+      currentCatalogue = null;
+      currentSection = null;
+      currentPages = [];
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }, 280);
+  };
+  const movePage = (delta) => {
+    if (!currentCatalogue || !currentPages.length) return;
+    currentPage = Math.max(0, Math.min(currentPages.length - 1, currentPage + delta));
+    renderReader();
+  };
+  const renderCards = () => {
+    cards.innerHTML = catalogues.map((c,index) => {
+      const sections = catalogueSections[c.id] || [];
+      return `
+      <article class="catalogue-card bg-white/90 rounded-[2rem] overflow-hidden border border-espresso/10 shadow-[0_20px_55px_-30px_rgba(38,28,23,.25)] flex flex-col catalogue-stage roll-card-item" style="transition-delay:${index * 100}ms">
+        <button type="button" class="catalogue-cover-wrap block w-full bg-gradient-to-br from-[#F8F2E9] to-[#E9DCD0] p-5 text-left" data-open="${esc(c.id)}" aria-label="Open ${esc(c.name)} catalogue">
+          <img src="${esc(c.cover)}" alt="${esc(c.name)} catalogue cover" class="w-full h-80 object-contain rounded-2xl shadow-[0_18px_35px_-22px_rgba(38,28,23,.55)]" loading="lazy">
+        </button>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-serif text-3xl font-semibold text-espresso">${esc(c.name)}</h3>
+            <span class="text-[10px] uppercase tracking-wider rounded-full bg-cream px-3 py-1.5 text-cocoa border border-espresso/5">${c.pageCount} pages</span>
+          </div>
+          <p class="text-sm text-cocoa/75 mt-3 flex-1">${esc(c.description)}</p>
+          <details class="mt-5 border-t border-espresso/10 pt-4">
+            <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-terracotta">Browse by product category</summary>
+            <div class="flex flex-wrap gap-2 mt-4">
+              ${sections.map(section => `<button type="button" data-open="${esc(c.id)}" data-section="${esc(section.id)}" aria-label="Browse ${esc(c.name)} ${esc(section.name)} catalogue, ${section.pages.length} ${section.pages.length === 1 ? 'page' : 'pages'}" class="rounded-full border border-espresso/15 px-3 py-2 text-xs font-semibold text-cocoa hover:border-terracotta hover:bg-cream transition">${esc(section.name)} <span class="text-cocoa/60">(${section.pages.length})</span></button>`).join('')}
+            </div>
+          </details>
+          <button type="button" data-open="${esc(c.id)}" class="mt-6 w-full rounded-full bg-espresso text-white py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-terracotta transition shadow-lg">Browse catalogue <span class="catalogue-arrow inline-block">→</span></button>
+        </div>
+      </article>`;
+    }).join('');
+    requestAnimationFrame(() => {
+      cards.querySelectorAll('.catalogue-card').forEach((card, index) => {
+        setTimeout(() => card.classList.add('is-visible'), index * 120);
+      });
+    });
+  };
+  const renderSearch = () => {
+    const q = search.value.trim().toLocaleLowerCase();
+    if (!q) {
+      results.classList.add('hidden');
+      results.innerHTML = '';
+      status.textContent = `Search across all ${catalogues.reduce((n,c)=>n+c.pageCount,0)} pages.`;
+      return;
+    }
+    const matches = [];
+    for (const c of catalogues) {
+      for (const p of c.pages) {
+        const text = p.text.toLocaleLowerCase();
+        const at = text.indexOf(q);
+        if (at >= 0) {
+          const start = Math.max(0, at - 95);
+          const end = Math.min(p.text.length, at + q.length + 145);
+          matches.push({c,p,snippet:(start ? '…' : '') + p.text.slice(start,end) + (end < p.text.length ? '…' : '')});
+        }
+      }
+    }
+    status.textContent = matches.length
+      ? `${matches.length} page${matches.length===1?'':'s'} matched “${search.value.trim()}”. Showing up to 12 results.`
+      : `No matches found for “${search.value.trim()}”. Try a shorter product name or item code.`;
+    results.classList.remove('hidden');
+    results.innerHTML = matches.slice(0,12).map(m => `
+      <button type="button" data-open="${esc(m.c.id)}" data-page="${m.p.number}" class="w-full text-left px-4 py-3 hover:bg-cream/70 transition">
+        <span class="flex items-center justify-between gap-3 text-xs font-bold text-terracotta"><span>${esc(m.c.name)}</span><span>Page ${m.p.number} →</span></span>
+        <span class="block text-sm text-cocoa mt-1">${esc(m.snippet)}</span>
+      </button>`).join('');
+  };
+  fetch('./assets/catalogues/catalogues.json')
+    .then(r => { if (!r.ok) throw new Error('Catalogue index could not be loaded'); return r.json(); })
+    .then(data => {
+      catalogues = data.map(c => ({
+        ...c,
+        cover: c.cover.startsWith('/assets/') ? '.' + c.cover : c.cover,
+        pages: c.pages.map(p => ({
+          ...p,
+          image: p.image.startsWith('/assets/') ? '.' + p.image : p.image
+        }))
+      }));
+      renderCards();
+    })
+    .catch(() => {
+      cards.innerHTML = '<p class="col-span-full text-center bg-white rounded-2xl p-8 text-sm text-cocoa">The catalogues could not be loaded. Please refresh the page or contact the site administrator.</p>';
+      status.textContent = 'Catalogue service unavailable.';
+    });
+  cards.addEventListener('click', e => {
+    const button = e.target.closest('[data-open]');
+    if (button) openReader(button.dataset.open, 1, button.dataset.section || null);
+  });
+  results.addEventListener('click', e => {
+    const button = e.target.closest('[data-open]');
+    if (button) openReader(button.dataset.open, Number(button.dataset.page || 1));
+  });
+  search.addEventListener('input', renderSearch);
+  $('catalogue-search-clear').addEventListener('click', () => { search.value=''; renderSearch(); search.focus(); });
+  $('catalogue-reader-close').addEventListener('click', closeReader);
+  $('catalogue-prev').addEventListener('click', () => movePage(-1));
+  $('catalogue-next').addEventListener('click', () => movePage(1));
+  reader.addEventListener('click', e => {
+    const onCataloguePage = e.target.closest('#catalogue-reader-image');
+    const onPageControl = e.target.closest('#catalogue-prev, #catalogue-next');
+    if (!onCataloguePage && !onPageControl) closeReader();
+  });
+  document.addEventListener('keydown', e => {
+    if (reader.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeReader();
+    if (e.key === 'ArrowLeft') movePage(-1);
+    if (e.key === 'ArrowRight') movePage(1);
+  });
+})();
+</script>
+
+</body>
+</html>
